@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromptKit Pro — 30 AI Business Templates</title>
+    <meta name="description" content="Stop writing AI prompts from scratch. 30 battle-tested business templates for marketing, sales, ops, finance & strategy. Copy. Paste. Get results.">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="PromptKit Pro — 30 AI Business Templates">
+    <meta property="og:description" content="Stop writing AI prompts from scratch. 30 battle-tested templates for marketing, sales, ops, finance & strategy.">
+    <meta property="og:url" content="https://aviz85.github.io/promptkit-pro/">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://aviz85.github.io/promptkit-pro/og-image.jpg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PromptKit Pro — 30 AI Business Templates">
+    <meta name="twitter:description" content="Stop writing AI prompts from scratch. 30 battle-tested templates for marketing, sales, ops, finance & strategy.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================
+           CSS CUSTOM PROPERTIES
+           ============================================ */
+        :root {
+            --bg-primary: #0B0F1A;
+            --bg-secondary: #111827;
+            --bg-card: #1A1F2E;
+            --bg-card-hover: #1F2537;
+            --bg-code: #0D1117;
+            --text-primary: #F9FAFB;
+            --text-secondary: #9CA3AF;
+            --text-muted: #6B7280;
+            --accent-start: #4F46E5;
+            --accent-end: #7C3AED;
+            --accent-glow: rgba(79, 70, 229, 0.3);
+            --accent-variable: #A78BFA;
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --border-card: rgba(255, 255, 255, 0.08);
+            --success: #10B981;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-heading: 'Space Grotesk', 'Inter', sans-serif;
+            --max-width: 1200px;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
+            --shadow-glow: 0 0 40px rgba(79, 70, 229, 0.15);
+        }
+
+        /* ============================================
+           RESET & BASE
+           ============================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        /* ============================================
+           UTILITY
+           ============================================ */
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-label {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 640px;
+            margin: 0 auto 48px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(79, 70, 229, 0.2); }
+            50% { box-shadow: 0 0 40px rgba(79, 70, 229, 0.4); }
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================
+           NAVIGATION
+           ============================================ */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 16px 0;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        .nav.scrolled {
+            background: rgba(11, 15, 26, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 12px 0;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-logo span {
+            background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 24px;
+            background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+            border: none;
+            border-radius: 100px;
+            color: white;
+            font-family: var(--font-body);
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(79, 70, 229, 0.4);
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            position: relative;
+            padding: 160px 0 120px;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 30% 20%, rgba(79, 70, 229, 0.12) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 60%, rgba(124, 58, 237, 0.08) 0%, transparent 50%),
+                        radial-gradient(ellipse at 50% 50%, rgba(79, 70, 229, 0.04) 0%, transparent 70%);
+            animation: gradient-shift 15s ease infinite;
+            background-size: 200% 200%;
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: rgba(79, 70, 229, 0.1);
+            border: 1px solid rgba(79, 70, 229, 0.2);
+            border-radius: 100px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--accent-variable);
+            margin-bottom: 32px;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .hero-badge-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse-glow 2s ease infinite;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.6s ease 0.1s both;
+        }
+
+        .hero-sub {
+            font-size: clamp(1.125rem, 2.5vw, 1.375rem);
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            animation: fadeInUp 0.6s ease 0.2s both;
+            line-height: 1.5;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            animation: fadeInUp 0.6s ease 0.3s both;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 40px;
+            background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+            border: none;
+            border-radius: 100px;
+            color: white;
+            font-family: var(--font-body);
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-primary:hover::before {
+            opacity: 1;
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .hero-note {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        /* ============================================
+           PROBLEM SECTION
+           ============================================ */
+        .problem {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .problem::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-subtle), transparent);
+        }
+
+        .problem-headline {
+            font-size: clamp(1.25rem, 3vw, 1.5rem);
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 56px;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .pain-card {
+            padding: 32px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            transition: all 0.3s ease;
+        }
+
+        .pain-card:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(79, 70, 229, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .pain-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .pain-card h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .pain-card p {
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* ============================================
+           WHAT'S INSIDE
+           ============================================ */
+        .whats-inside {
+            padding: 100px 0;
+            background: var(--bg-secondary);
+            position: relative;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .category-card {
+            padding: 32px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .category-card:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(79, 70, 229, 0.15);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .category-card:hover::before {
+            opacity: 1;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .category-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: rgba(79, 70, 229, 0.1);
+            border-radius: var(--radius-md);
+            flex-shrink: 0;
+        }
+
+        .category-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .category-count {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .category-examples {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .category-examples li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+        }
+
+        .category-examples li::before {
+            content: '';
+            width: 5px;
+            height: 5px;
+            background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* ============================================
+           FREE PREVIEW
+           ============================================ */
+        .preview {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .preview-templates {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            max-width: 860px;
+            margin: 0 auto 40px;
+        }
+
+        .template-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .template-card:hover {
+            border-color: rgba(79, 70, 229, 0.2);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .template-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border-subtle);
+            background: rgba(79, 70, 229, 0.03);
+        }
+
+        .template-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .template-number {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent-variable);
+        }
+
+        .template-name {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .copy-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: rgba(79, 70, 229, 0.1);
+            border: 1px solid rgba(79, 70, 229, 0.2);
+            border-radius: 100px;
+            color: var(--accent-variable);
+            font-family: var(--font-body);
+            font-size: 0.8125rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .copy-btn:hover {
+            background: rgba(79, 70, 229, 0.2);
+            border-color: rgba(79, 70, 229, 0.3);
+        }
+
+        .copy-btn.copied {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: rgba(16, 185, 129, 0.3);
+            color: var(--success);
+        }
+
+        .copy-btn svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .template-body {
+            padding: 24px;
+        }
+
+        .template-code {
+            background: var(--bg-code);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+            font-size: 0.875rem;
+            line-height: 1.7;
+            color: #E5E7EB;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow-x: auto;
+        }
+
+        .template-code .var {
+            color: var(--accent-variable);
+            font-weight: 500;
+            background: rgba(167, 139, 250, 0.1);
+            padding: 1px 4px;
+            border-radius: 3px;
+        }
+
+        .preview-more {
+            text-align: center;
+            font-size: 1.0625rem;
+            color: var(--text-secondary);
+        }
+
+        .preview-more strong {
+            color: var(--text-primary);
+        }
+
+        /* ============================================
+           TRUST SECTION
+           ============================================ */
+        .trust {
+            padding: 80px 0;
+            background: var(--bg-secondary);
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .trust-item {
+            text-align: center;
+            padding: 32px 24px;
+        }
+
+        .trust-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .trust-item h3 {
+            font-size: 1.0625rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .trust-item p {
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* ============================================
+           PRICING SECTION
+           ============================================ */
+        .pricing {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .pricing::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(79, 70, 229, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .pricing-box {
+            max-width: 640px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-xl);
+            padding: 48px 40px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .pricing-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+        }
+
+        .pricing-badge {
+            display: inline-flex;
+            padding: 6px 16px;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.15), rgba(124, 58, 237, 0.15));
+            border: 1px solid rgba(79, 70, 229, 0.2);
+            border-radius: 100px;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--accent-variable);
+            margin-bottom: 24px;
+        }
+
+        .pricing-price {
+            margin-bottom: 8px;
+        }
+
+        .price-original {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+            margin-right: 12px;
+        }
+
+        .price-current {
+            font-size: 3.5rem;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .pricing-subtitle {
+            font-size: 0.9375rem;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 36px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+        }
+
+        .pricing-features li .check {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 50%;
+            flex-shrink: 0;
+            color: var(--success);
+            font-size: 0.75rem;
+        }
+
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .payment-card {
+            padding: 24px;
+            background: var(--bg-code);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-md);
+            transition: all 0.3s ease;
+        }
+
+        .payment-card:hover {
+            border-color: rgba(79, 70, 229, 0.2);
+        }
+
+        .payment-card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .payment-card-header h4 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .payment-card-header span {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+        }
+
+        .payment-instruction {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .payment-note {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .payment-after {
+            text-align: center;
+            padding: 20px 24px;
+            background: rgba(79, 70, 229, 0.06);
+            border: 1px solid rgba(79, 70, 229, 0.1);
+            border-radius: var(--radius-md);
+            margin-bottom: 20px;
+        }
+
+        .payment-after p {
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .payment-after strong {
+            color: var(--text-primary);
+        }
+
+        .guarantee {
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .guarantee-icon {
+            font-size: 1.125rem;
+        }
+
+        /* ============================================
+           FAQ SECTION
+           ============================================ */
+        .faq {
+            padding: 100px 0;
+            background: var(--bg-secondary);
+        }
+
+        .faq-list {
+            max-width: 720px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(79, 70, 229, 0.15);
+        }
+
+        .faq-question {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .faq-question:hover {
+            color: var(--accent-variable);
+        }
+
+        .faq-chevron {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+            color: var(--text-muted);
+        }
+
+        .faq-item.open .faq-chevron {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 200px;
+        }
+
+        .faq-answer-inner {
+            padding: 0 24px 20px;
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            padding: 48px 0;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-brand {
+            font-family: var(--font-heading);
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .footer-brand span {
+            color: var(--text-muted);
+            font-weight: 400;
+            font-size: 0.9375rem;
+        }
+
+        .footer-contact {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .footer-contact a {
+            color: var(--text-secondary);
+            transition: color 0.2s ease;
+        }
+
+        .footer-contact a:hover {
+            color: var(--accent-variable);
+        }
+
+        .footer-copy {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 120px 0 80px;
+                min-height: auto;
+            }
+
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+
+            .hero-sub {
+                font-size: 1.0625rem;
+            }
+
+            .btn-primary {
+                padding: 16px 32px;
+                font-size: 1rem;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .pain-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .template-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .template-code {
+                font-size: 0.8125rem;
+                padding: 18px;
+            }
+
+            .pricing-box {
+                padding: 32px 24px;
+            }
+
+            .price-current {
+                font-size: 2.75rem;
+            }
+
+            .trust-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .trust-item {
+                padding: 24px 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .hero h1 {
+                font-size: 1.875rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .payment-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         NAVIGATION
+         ============================================ -->
+    <nav class="nav" id="nav">
+        <div class="container nav-inner">
+            <a href="#" class="nav-logo">PromptKit <span>Pro</span></a>
+            <a href="#pricing" class="nav-cta">Get Access</a>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         HERO SECTION
+         ============================================ -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container hero-content">
+            <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                30 battle-tested templates
+            </div>
+            <h1>Stop Writing AI Prompts<br>From Scratch</h1>
+            <p class="hero-sub">30 battle-tested business templates. Copy. Paste. Get results.</p>
+            <div class="hero-cta-group">
+                <a href="#pricing" class="btn-primary">
+                    Get Instant Access &mdash; $19
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+                <p class="hero-note">One-time payment. Use forever. No subscription.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         PROBLEM SECTION
+         ============================================ -->
+    <section class="problem">
+        <div class="container">
+            <p class="problem-headline animate-on-scroll">You're spending hours crafting prompts that should take seconds.</p>
+            <div class="pain-grid">
+                <div class="pain-card animate-on-scroll">
+                    <span class="pain-icon" aria-hidden="true">&#x1F3B2;</span>
+                    <h3>Inconsistent Results</h3>
+                    <p>Every prompt is a gamble. Sometimes it works, sometimes it doesn't. You're guessing at what makes a good prompt instead of following a proven formula.</p>
+                </div>
+                <div class="pain-card animate-on-scroll">
+                    <span class="pain-icon" aria-hidden="true">&#x1F4C4;</span>
+                    <h3>Starting From Blank Every Time</h3>
+                    <p>Each new task means reinventing the wheel. You know AI can do more, but writing the right prompt from scratch is exhausting.</p>
+                </div>
+                <div class="pain-card animate-on-scroll">
+                    <span class="pain-icon" aria-hidden="true">&#x1F504;</span>
+                    <h3>No System for What Works</h3>
+                    <p>When you finally nail a great prompt, it's lost in your chat history. No library, no system, no way to replicate success consistently.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         WHAT'S INSIDE
+         ============================================ -->
+    <section class="whats-inside">
+        <div class="container">
+            <div class="text-center animate-on-scroll">
+                <p class="section-label">What's Inside</p>
+                <h2 class="section-title">30 Templates. 6 Categories.<br>Every Business Need Covered.</h2>
+                <p class="section-subtitle">Each template is battle-tested, variable-driven, and ready to paste into any AI tool.</p>
+            </div>
+            <div class="category-grid">
+                <div class="category-card animate-on-scroll">
+                    <div class="category-header">
+                        <div class="category-icon">&#x270D;&#xFE0F;</div>
+                        <div>
+                            <div class="category-title">Content &amp; Marketing</div>
+                            <div class="category-count">5 templates</div>
+                        </div>
+                    </div>
+                    <ul class="category-examples">
+                        <li>Blog Post Writer</li>
+                        <li>Social Media Calendar Generator</li>
+                        <li>SEO Meta Description Crafter</li>
+                    </ul>
+                </div>
+                <div class="category-card animate-on-scroll">
+                    <div class="category-header">
+                        <div class="category-icon">&#x1F4E8;</div>
+                        <div>
+                            <div class="category-title">Sales &amp; Outreach</div>
+                            <div class="category-count">5 templates</div>
+                        </div>
+                    </div>
+                    <ul class="category-examples">
+                        <li>Cold Outreach Email Sequence</li>
+                        <li>Sales Objection Handler</li>
+                        <li>Proposal Generator</li>
+                    </ul>
+                </div>
+                <div class="category-card animate-on-scroll">
+                    <div class="category-header">
+                        <div class="category-icon">&#x1F91D;</div>
+                        <div>
+                            <div class="category-title">Customer Service</div>
+                            <div class="category-count">5 templates</div>
+                        </div>
+                    </div>
+                    <ul class="category-examples">
+                        <li>Support Response Generator</li>
+                        <li>FAQ Builder</li>
+                        <li>Customer Feedback Analyzer</li>
+                    </ul>
+                </div>
+                <div class="category-card animate-on-scroll">
+                    <div class="category-header">
+                        <div class="category-icon">&#x2699;&#xFE0F;</div>
+                        <div>
+                            <div class="category-title">Operations &amp; Productivity</div>
+                            <div class="category-count">5 templates</div>
+                        </div>
+                    </div>
+                    <ul class="category-examples">
+                        <li>Meeting Summary &amp; Actions</li>
+                        <li>SOP Documentation Writer</li>
+                        <li>Weekly Report Generator</li>
+                    </ul>
+                </div>
+                <div class="category-card animate-on-scroll">
+                    <div class="category-header">
+                        <div class="category-icon">&#x1F4CA;</div>
+                        <div>
+                            <div class="category-title">Finance &amp; Analysis</div>
+                            <div class="category-count">5 templates</div>
+                        </div>
+                    </div>
+                    <ul class="category-examples">
+                        <li>Financial Report Summarizer</li>
+                        <li>Budget Proposal Drafter</li>
+                        <li>Market Analysis Framework</li>
+                    </ul>
+                </div>
+                <div class="category-card animate-on-scroll">
+                    <div class="category-header">
+                        <div class="category-icon">&#x1F9ED;</div>
+                        <div>
+                            <div class="category-title">Strategy &amp; Planning</div>
+                            <div class="category-count">5 templates</div>
+                        </div>
+                    </div>
+                    <ul class="category-examples">
+                        <li>Business Model Canvas Generator</li>
+                        <li>Competitor Analysis Brief</li>
+                        <li>Quarterly Goals Planner</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FREE PREVIEW
+         ============================================ -->
+    <section class="preview">
+        <div class="container">
+            <div class="text-center animate-on-scroll">
+                <p class="section-label">Free Preview</p>
+                <h2 class="section-title">Try Before You Buy</h2>
+                <p class="section-subtitle">Here are 3 complete templates from the collection. Copy them, test them, see the quality for yourself.</p>
+            </div>
+
+            <div class="preview-templates">
+                <!-- Template 1 -->
+                <div class="template-card animate-on-scroll">
+                    <div class="template-header">
+                        <div class="template-label">
+                            <span class="template-number">Template #01</span>
+                            <span class="template-name">Blog Post Writer</span>
+                        </div>
+                        <button class="copy-btn" data-template="template1" onclick="copyTemplate(this, 'template1')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <span>Copy</span>
+                        </button>
+                    </div>
+                    <div class="template-body">
+                        <div class="template-code" id="template1">You are an expert content strategist. Write a comprehensive blog post about <span class="var">{{topic}}</span> for <span class="var">{{target_audience}}</span>. The post should be <span class="var">{{word_count}}</span> words, written in a <span class="var">{{tone}}</span> tone. Include: an attention-grabbing headline, an introduction with a hook, <span class="var">{{number_of_sections}}</span> main sections with subheadings, actionable takeaways, and a compelling conclusion with a call to action. Optimize for the keyword "<span class="var">{{primary_keyword}}</span>".</div>
+                    </div>
+                </div>
+
+                <!-- Template 2 -->
+                <div class="template-card animate-on-scroll">
+                    <div class="template-header">
+                        <div class="template-label">
+                            <span class="template-number">Template #07</span>
+                            <span class="template-name">Cold Outreach Email</span>
+                        </div>
+                        <button class="copy-btn" data-template="template2" onclick="copyTemplate(this, 'template2')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <span>Copy</span>
+                        </button>
+                    </div>
+                    <div class="template-body">
+                        <div class="template-code" id="template2">You are a B2B sales specialist. Write a personalized cold outreach email to <span class="var">{{prospect_role}}</span> at <span class="var">{{company_type}}</span> companies. Our product/service: <span class="var">{{offering}}</span>. The prospect's likely pain point: <span class="var">{{pain_point}}</span>. Keep the email under 150 words. Include: a personalized opening line referencing <span class="var">{{trigger_event}}</span>, one clear value proposition, social proof, and a soft CTA (no hard sell). Write 3 variations with different angles.</div>
+                    </div>
+                </div>
+
+                <!-- Template 3 -->
+                <div class="template-card animate-on-scroll">
+                    <div class="template-header">
+                        <div class="template-label">
+                            <span class="template-number">Template #16</span>
+                            <span class="template-name">Meeting Summary &amp; Actions</span>
+                        </div>
+                        <button class="copy-btn" data-template="template3" onclick="copyTemplate(this, 'template3')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <span>Copy</span>
+                        </button>
+                    </div>
+                    <div class="template-body">
+                        <div class="template-code" id="template3">You are a chief of staff. Based on these meeting notes: "<span class="var">{{raw_notes}}</span>", create a structured summary including: Meeting Purpose, Key Discussion Points (3-5 bullets), Decisions Made, Action Items (with owner, deadline, and priority), Open Questions/Parking Lot, and Next Meeting Date/Agenda Items. Format for easy scanning. Flag any action items that are time-sensitive.</div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="preview-more animate-on-scroll">These are just <strong>3 of 30</strong> templates. Get the full collection below.</p>
+        </div>
+    </section>
+
+    <!-- ============================================
+         TRUST SECTION
+         ============================================ -->
+    <section class="trust">
+        <div class="container">
+            <div class="trust-grid">
+                <div class="trust-item animate-on-scroll">
+                    <span class="trust-icon" aria-hidden="true">&#x1F3ED;</span>
+                    <h3>Built From Real Business Use</h3>
+                    <p>Created by a team running 10 AI-powered businesses simultaneously. These aren't theoretical &mdash; they're extracted from daily operations.</p>
+                </div>
+                <div class="trust-item animate-on-scroll">
+                    <span class="trust-icon" aria-hidden="true">&#x1F527;</span>
+                    <h3>Refined Through Iteration</h3>
+                    <p>Each template has been tested, tweaked, and validated through real-world business use across dozens of scenarios.</p>
+                </div>
+                <div class="trust-item animate-on-scroll">
+                    <span class="trust-icon" aria-hidden="true">&#x1F310;</span>
+                    <h3>Covers Every Department</h3>
+                    <p>Used across marketing, sales, operations, finance, and strategy. One collection for your entire business.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         PRICING SECTION
+         ============================================ -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="text-center animate-on-scroll">
+                <p class="section-label">Get Access</p>
+                <h2 class="section-title">One Price. Lifetime Access.</h2>
+                <p class="section-subtitle">No subscriptions, no upsells. Pay once, use forever.</p>
+            </div>
+
+            <div class="pricing-box animate-on-scroll">
+                <div class="text-center">
+                    <div class="pricing-badge">Launch Price &mdash; Limited Time</div>
+                    <div class="pricing-price">
+                        <span class="price-original">$39</span>
+                        <span class="price-current">$19</span>
+                    </div>
+                    <p class="pricing-subtitle">One-time payment &bull; Lifetime access</p>
+                </div>
+
+                <ul class="pricing-features">
+                    <li><span class="check">&#x2713;</span> 30 battle-tested prompt templates</li>
+                    <li><span class="check">&#x2713;</span> 6 business categories covered</li>
+                    <li><span class="check">&#x2713;</span> Copy-paste ready with smart variables</li>
+                    <li><span class="check">&#x2713;</span> Works with ChatGPT, Claude, Gemini &amp; more</li>
+                    <li><span class="check">&#x2713;</span> Forever access &mdash; no expiration</li>
+                    <li><span class="check">&#x2713;</span> Free updates as new templates are added</li>
+                </ul>
+
+                <div class="payment-options">
+                    <div class="payment-card">
+                        <div class="payment-card-header">
+                            <h4>Option A: PayPal</h4>
+                            <span>International</span>
+                        </div>
+                        <p class="payment-instruction">Send $19 to avizmaeir@gmail.com via PayPal</p>
+                        <p class="payment-note">Include "PromptKit Pro" in the payment note</p>
+                    </div>
+                    <div class="payment-card">
+                        <div class="payment-card-header">
+                            <h4>Option B: Bit</h4>
+                            <span>Israel</span>
+                        </div>
+                        <p class="payment-instruction">Send &#x20AA;69 to 050-397-3736 via Bit</p>
+                        <p class="payment-note">Include your email in the message</p>
+                    </div>
+                </div>
+
+                <div class="payment-after">
+                    <p>After payment, WhatsApp <strong>"PAID"</strong> + your email to <strong>050-397-3736</strong> and receive your access link within minutes.</p>
+                </div>
+
+                <div class="guarantee">
+                    <span class="guarantee-icon">&#x1F6E1;&#xFE0F;</span>
+                    100% money-back guarantee. Not satisfied? Full refund within 7 days.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FAQ SECTION
+         ============================================ -->
+    <section class="faq">
+        <div class="container">
+            <div class="text-center animate-on-scroll">
+                <p class="section-label">FAQ</p>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item animate-on-scroll">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        What format are the templates?
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">An interactive web page accessible from any device &mdash; desktop, tablet, or phone. No downloads needed. Just open the link and start using.</div>
+                    </div>
+                </div>
+                <div class="faq-item animate-on-scroll">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Can I use these for my team?
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">A personal license is included with your purchase. Team licenses are coming soon &mdash; reach out if you need one for your organization.</div>
+                    </div>
+                </div>
+                <div class="faq-item animate-on-scroll">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        What AI tools do these work with?
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">All of them. ChatGPT, Claude, Gemini, and any AI assistant that accepts text prompts. The templates are tool-agnostic by design.</div>
+                    </div>
+                </div>
+                <div class="faq-item animate-on-scroll">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Do I need technical skills?
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">No. Just copy a template, fill in your specific details where the variables are, and paste it into your AI tool. If you can fill in a form, you can use these templates.</div>
+                    </div>
+                </div>
+                <div class="faq-item animate-on-scroll">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        What if I'm not satisfied?
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">100% money-back within 7 days, no questions asked. If the templates don't save you time and improve your AI results, you get a full refund.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">PromptKit Pro <span>by AVIZ</span></div>
+            <div class="footer-contact">Questions? <a href="mailto:avizmaeir@gmail.com">avizmaeir@gmail.com</a></div>
+            <div class="footer-copy">&copy; 2026 PromptKit Pro. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         JAVASCRIPT
+         ============================================ -->
+    <script>
+        // ---- Navigation scroll effect ----
+        const nav = document.getElementById('nav');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+            lastScroll = currentScroll;
+        }, { passive: true });
+
+        // ---- Scroll animations ----
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -40px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    // Stagger the animation slightly for elements appearing together
+                    const delay = entry.target.dataset.delay || 0;
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, delay);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach((el, index) => {
+            // Add stagger delays to sibling groups
+            const parent = el.parentElement;
+            const siblings = parent.querySelectorAll(':scope > .animate-on-scroll');
+            if (siblings.length > 1) {
+                const sibIndex = Array.from(siblings).indexOf(el);
+                el.dataset.delay = sibIndex * 80;
+            }
+            observer.observe(el);
+        });
+
+        // ---- Copy template to clipboard ----
+        function copyTemplate(button, templateId) {
+            const templateEl = document.getElementById(templateId);
+            // Get text content (strips HTML tags), preserving the {{variables}}
+            const text = templateEl.textContent;
+
+            navigator.clipboard.writeText(text).then(() => {
+                button.classList.add('copied');
+                const span = button.querySelector('span');
+                const originalText = span.textContent;
+                span.textContent = 'Copied!';
+
+                setTimeout(() => {
+                    button.classList.remove('copied');
+                    span.textContent = originalText;
+                }, 2000);
+            }).catch(() => {
+                // Fallback for older browsers
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+
+                button.classList.add('copied');
+                const span = button.querySelector('span');
+                span.textContent = 'Copied!';
+                setTimeout(() => {
+                    button.classList.remove('copied');
+                    span.textContent = 'Copy';
+                }, 2000);
+            });
+        }
+
+        // ---- FAQ Accordion ----
+        function toggleFaq(button) {
+            const item = button.parentElement;
+            const isOpen = item.classList.contains('open');
+
+            // Close all other items
+            document.querySelectorAll('.faq-item.open').forEach(openItem => {
+                if (openItem !== item) {
+                    openItem.classList.remove('open');
+                }
+            });
+
+            // Toggle current item
+            item.classList.toggle('open');
+        }
+
+        // ---- Smooth scroll for anchor links ----
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80; // Account for fixed nav
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

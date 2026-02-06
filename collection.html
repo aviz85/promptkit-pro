@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromptKit Pro — Full Collection</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0B0F1A;
+            --bg-secondary: #111827;
+            --bg-card: #1A1F2E;
+            --bg-code: #0D1117;
+            --text-primary: #F9FAFB;
+            --text-secondary: #9CA3AF;
+            --text-muted: #6B7280;
+            --accent-start: #4F46E5;
+            --accent-end: #7C3AED;
+            --accent-variable: #A78BFA;
+            --border-subtle: rgba(255,255,255,0.06);
+            --border-card: rgba(255,255,255,0.08);
+            --success: #10B981;
+            --font-body: 'Inter', -apple-system, sans-serif;
+            --font-heading: 'Space Grotesk', sans-serif;
+        }
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body { font-family:var(--font-body); background:var(--bg-primary); color:var(--text-primary); line-height:1.6; }
+
+        .container { max-width:1000px; margin:0 auto; padding:0 24px; }
+
+        /* Header */
+        .header { padding:32px 0; border-bottom:1px solid var(--border-subtle); position:sticky; top:0; background:rgba(11,15,26,0.95); backdrop-filter:blur(12px); z-index:100; }
+        .header-inner { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+        .logo { font-family:var(--font-heading); font-size:1.4rem; font-weight:700; }
+        .logo span { background:linear-gradient(135deg,var(--accent-start),var(--accent-end)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        .header-meta { color:var(--text-muted); font-size:0.85rem; }
+        .template-count { font-size:0.9rem; color:var(--text-secondary); background:var(--bg-card); padding:6px 14px; border-radius:20px; border:1px solid var(--border-card); }
+
+        /* Filter & Search */
+        .controls { padding:24px 0; position:sticky; top:88px; background:rgba(11,15,26,0.95); backdrop-filter:blur(12px); z-index:90; border-bottom:1px solid var(--border-subtle); }
+        .search-box { width:100%; padding:12px 16px 12px 44px; background:var(--bg-card); border:1px solid var(--border-card); border-radius:10px; color:var(--text-primary); font-size:0.95rem; font-family:var(--font-body); outline:none; transition:border-color 0.2s; }
+        .search-box:focus { border-color:var(--accent-start); }
+        .search-wrap { position:relative; margin-bottom:16px; }
+        .search-icon { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--text-muted); width:18px; }
+        .filters { display:flex; gap:8px; flex-wrap:wrap; }
+        .filter-btn { padding:8px 16px; border-radius:8px; border:1px solid var(--border-card); background:transparent; color:var(--text-secondary); cursor:pointer; font-size:0.85rem; font-family:var(--font-body); transition:all 0.2s; }
+        .filter-btn:hover { border-color:var(--accent-start); color:var(--text-primary); }
+        .filter-btn.active { background:linear-gradient(135deg,var(--accent-start),var(--accent-end)); border-color:transparent; color:white; font-weight:600; }
+
+        /* Template Cards */
+        .templates { padding:32px 0 80px; }
+        .template-card { background:var(--bg-card); border:1px solid var(--border-card); border-radius:14px; margin-bottom:24px; overflow:hidden; transition:all 0.3s; }
+        .template-card:hover { border-color:rgba(79,70,229,0.3); box-shadow:0 4px 20px rgba(0,0,0,0.3); }
+        .card-header { display:flex; justify-content:space-between; align-items:flex-start; padding:20px 24px; gap:16px; }
+        .card-meta { flex:1; }
+        .card-badge { display:inline-block; font-size:0.7rem; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; padding:4px 10px; border-radius:6px; margin-bottom:8px; }
+        .badge-marketing { background:rgba(59,130,246,0.15); color:#60A5FA; }
+        .badge-sales { background:rgba(245,158,11,0.15); color:#FBBF24; }
+        .badge-service { background:rgba(16,185,129,0.15); color:#34D399; }
+        .badge-operations { background:rgba(168,85,247,0.15); color:#C084FC; }
+        .badge-finance { background:rgba(236,72,153,0.15); color:#F472B6; }
+        .badge-strategy { background:rgba(251,146,60,0.15); color:#FB923C; }
+        .card-title { font-family:var(--font-heading); font-size:1.2rem; font-weight:700; margin-bottom:4px; }
+        .card-desc { color:var(--text-secondary); font-size:0.9rem; }
+        .copy-btn { display:flex; align-items:center; gap:6px; padding:8px 16px; border-radius:8px; border:1px solid var(--border-card); background:transparent; color:var(--text-secondary); cursor:pointer; font-size:0.85rem; font-family:var(--font-body); transition:all 0.2s; white-space:nowrap; flex-shrink:0; }
+        .copy-btn:hover { border-color:var(--accent-start); color:var(--text-primary); }
+        .copy-btn.copied { border-color:var(--success); color:var(--success); }
+        .copy-btn svg { width:16px; height:16px; }
+
+        /* Prompt Box */
+        .prompt-box { background:var(--bg-code); padding:20px 24px; border-top:1px solid var(--border-subtle); font-size:0.9rem; line-height:1.8; color:#E5E7EB; white-space:pre-wrap; word-break:break-word; }
+        .prompt-box .v { color:var(--accent-variable); font-weight:500; background:rgba(167,139,250,0.1); padding:1px 4px; border-radius:3px; }
+
+        /* Example & Pro Tip */
+        .card-extras { padding:16px 24px; display:flex; gap:16px; flex-wrap:wrap; border-top:1px solid var(--border-subtle); }
+        .example-box, .tip-box { flex:1; min-width:280px; padding:14px 16px; border-radius:10px; font-size:0.85rem; }
+        .example-box { background:rgba(79,70,229,0.06); border:1px solid rgba(79,70,229,0.12); }
+        .example-box strong { color:var(--accent-variable); display:block; margin-bottom:6px; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; }
+        .tip-box { background:rgba(16,185,129,0.06); border:1px solid rgba(16,185,129,0.12); }
+        .tip-box strong { color:var(--success); display:block; margin-bottom:6px; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; }
+        .example-box p, .tip-box p { color:var(--text-secondary); line-height:1.5; }
+
+        /* Back to top */
+        .back-top { position:fixed; bottom:32px; right:32px; width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,var(--accent-start),var(--accent-end)); border:none; color:white; cursor:pointer; display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity 0.3s; z-index:100; box-shadow:0 4px 12px rgba(79,70,229,0.4); }
+        .back-top.visible { opacity:1; }
+        .back-top svg { width:20px; height:20px; }
+
+        /* No results */
+        .no-results { text-align:center; padding:60px 0; color:var(--text-muted); }
+        .no-results h3 { font-family:var(--font-heading); font-size:1.3rem; margin-bottom:8px; color:var(--text-secondary); }
+
+        /* Responsive */
+        @media(max-width:640px) {
+            .card-header { flex-direction:column; }
+            .copy-btn { align-self:flex-start; }
+            .card-extras { flex-direction:column; }
+            .example-box, .tip-box { min-width:auto; }
+            .header-inner { flex-direction:column; align-items:flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+        <div>
+            <div class="logo"><span>PromptKit Pro</span> — Full Collection</div>
+            <div class="header-meta">30 Battle-Tested Business Templates</div>
+        </div>
+        <div class="template-count" id="countDisplay">Showing 30 of 30</div>
+    </div>
+</header>
+
+<div class="controls">
+    <div class="container">
+        <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" class="search-box" id="searchInput" placeholder="Search templates by name, category, or keyword...">
+        </div>
+        <div class="filters" id="filterBtns">
+            <button class="filter-btn active" data-cat="all">All (30)</button>
+            <button class="filter-btn" data-cat="marketing">Marketing (5)</button>
+            <button class="filter-btn" data-cat="sales">Sales (5)</button>
+            <button class="filter-btn" data-cat="service">Service (5)</button>
+            <button class="filter-btn" data-cat="operations">Operations (5)</button>
+            <button class="filter-btn" data-cat="finance">Finance (5)</button>
+            <button class="filter-btn" data-cat="strategy">Strategy (5)</button>
+        </div>
+    </div>
+</div>
+
+<main class="templates">
+    <div class="container" id="templateList"></div>
+</main>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m18 15-6-6-6 6"/></svg>
+</button>
+
+<script>
+const TEMPLATES = [
+// MARKETING
+{n:1,cat:"marketing",title:"Blog Post Writer",desc:"Generate comprehensive, SEO-optimized blog posts on any topic",
+prompt:`You are an expert content strategist. Write a comprehensive blog post about {{topic}} for {{target_audience}}. The post should be {{word_count}} words, written in a {{tone}} tone. Include: an attention-grabbing headline, an introduction with a hook, {{number_of_sections}} main sections with subheadings, actionable takeaways, and a compelling conclusion with a call to action. Optimize for the keyword "{{primary_keyword}}".`,
+example:`topic="remote work productivity", target_audience="startup founders", word_count=1500, tone="conversational", number_of_sections=5, primary_keyword="remote team productivity tips"`,
+tip:`For better results, add context about your brand voice and specific examples you want included.`},
+
+{n:2,cat:"marketing",title:"Social Media Calendar",desc:"Create a complete content calendar with posts, captions, and scheduling",
+prompt:`You are a social media strategist. Create a {{duration}}-week social media content calendar for {{business_type}} targeting {{audience}}. For each post include: platform ({{platforms}}), post type (image/video/text/carousel), caption, hashtags (5-8 relevant ones), and optimal posting time. Maintain a mix of: 40% educational, 30% engaging, 20% promotional, 10% behind-the-scenes content. Our brand voice is {{brand_voice}}. Key topics to cover: {{topics}}.`,
+example:`duration=2, business_type="SaaS startup", audience="small business owners", platforms="LinkedIn, Twitter, Instagram", brand_voice="professional but approachable"`,
+tip:`Feed this output into a scheduling tool like Buffer or Hootsuite. Add your own brand-specific hooks to each post.`},
+
+{n:3,cat:"marketing",title:"Email Marketing Campaign",desc:"Design complete email sequences for any campaign goal",
+prompt:`You are an email marketing expert. Create a {{number}}-email sequence for {{campaign_goal}} targeting {{audience_segment}}. For each email include: subject line (with A/B variant), preview text, body copy (with personalization tokens), CTA button text, and send timing (days from trigger). The overall sequence goal is {{goal}}. Use {{tone}} language. Each email should build on the previous one and the entire sequence should feel like a conversation, not a broadcast.`,
+example:`number=5, campaign_goal="onboarding new trial users", audience_segment="SaaS trial signups", goal="convert trial to paid", tone="helpful and encouraging"`,
+tip:`Always include one "breakup" email at the end. It creates urgency and often gets the highest response rate.`},
+
+{n:4,cat:"marketing",title:"SEO Meta Descriptions",desc:"Batch-create optimized meta descriptions and title tags",
+prompt:`You are an SEO specialist. Write optimized meta descriptions for the following {{number}} pages on a {{business_type}} website. For each page, create: a compelling meta description (max 155 characters) that includes the primary keyword "{{keyword}}", a clear value proposition, and a call to action. Also suggest an optimized title tag (max 60 characters). Pages to optimize: {{page_list}}. Competitive differentiator: {{usp}}.`,
+example:`number=5, business_type="online fitness coaching", keyword="personal training online", page_list="Home, About, Programs, Pricing, Blog", usp="guaranteed results in 90 days"`,
+tip:`Run the output through a SERP preview tool to check character limits visually before publishing.`},
+
+{n:5,cat:"marketing",title:"Ad Copy Generator",desc:"Create high-converting ad variations using proven frameworks",
+prompt:`You are a direct-response copywriter. Create {{number}} ad variations for {{product_service}} targeting {{audience}} on {{platform}}. For each ad include: headline (max {{char_limit}} chars), description, call to action, and the primary emotion it targets. Use the PAS (Problem-Agitate-Solve) framework. Our unique selling proposition: {{usp}}. Budget context: {{budget_range}} per day. Include both awareness and conversion-focused variants.`,
+example:`number=6, product_service="project management tool for freelancers", audience="freelancers earning $5k+/month", platform="Facebook/Instagram", char_limit=40, usp="The only PM tool built for solo businesses"`,
+tip:`Test emotional headlines against logical ones. Often the emotional angle wins on social, while logical wins on search.`},
+
+// SALES
+{n:6,cat:"sales",title:"Cold Outreach Email",desc:"Write personalized outreach that actually gets responses",
+prompt:`You are a B2B sales specialist. Write a personalized cold outreach email to {{prospect_role}} at {{company_type}} companies. Our product/service: {{offering}}. The prospect's likely pain point: {{pain_point}}. Keep the email under 150 words. Include: a personalized opening line referencing {{trigger_event}}, one clear value proposition, social proof, and a soft CTA (no hard sell). Write 3 variations with different angles: 1) curiosity-based, 2) value-based, 3) social-proof-based.`,
+example:`prospect_role="VP of Marketing", company_type="B2B SaaS (50-200 employees)", offering="AI-powered content repurposing tool", pain_point="spending too much time creating content for multiple channels"`,
+tip:`The trigger event personalization is what separates 2% reply rates from 15%+. Always reference something specific.`},
+
+{n:7,cat:"sales",title:"Sales Proposal",desc:"Generate professional proposals that close deals",
+prompt:`You are a business development expert. Create a professional sales proposal for {{client_name}} for our {{service_product}}. Include: Executive Summary (3 sentences max), Understanding of Client Needs (based on: {{client_needs}}), Proposed Solution, Deliverables and Timeline (table format), Investment ({{pricing_structure}}), Why Us (key differentiators: {{differentiators}}), Next Steps (specific actions with dates). Keep the tone professional but warm. Total proposed budget: {{budget}}.`,
+example:`client_name="TechFlow Inc", service_product="website redesign and SEO optimization", client_needs="outdated site, poor mobile experience, declining organic traffic", budget="$12,000"`,
+tip:`Start the Executive Summary with the client's problem, not your solution. Show you understand before you prescribe.`},
+
+{n:8,cat:"sales",title:"Follow-Up Sequence",desc:"Create multi-touch follow-up sequences that convert without annoying",
+prompt:`You are a sales follow-up specialist. Create a {{number}}-touch follow-up sequence for a prospect who {{last_interaction}}. Space the messages over {{duration}} days. For each touchpoint include: channel (email/call/LinkedIn), message content, and a value-add element (insight, resource, case study, or relevant article). Escalate from soft to direct across the sequence but never be pushy. Our product/service: {{product}}. The prospect's main concern was: {{concern}}.`,
+example:`number=5, last_interaction="attended our webinar but didn't book a demo", duration=14, product="marketing automation platform", concern="too complex to implement"`,
+tip:`The best follow-ups add value, not pressure. Share a relevant case study or insight with each touch.`},
+
+{n:9,cat:"sales",title:"Objection Handler",desc:"Prepare confident responses to common sales objections",
+prompt:`You are a sales negotiation expert. For our {{product_service}} (price: {{price}}), create detailed responses to these common objections: 1) "It's too expensive" 2) "We're already using {{competitor}}" 3) "Not the right time" 4) "I need to think about it" 5) "{{custom_objection}}". For each objection provide: acknowledgment (show empathy), reframe (shift perspective), evidence (specific data point or case study reference), and redirect question (advance the conversation). Keep responses conversational, not scripted.`,
+example:`product_service="annual marketing analytics subscription", price="$2,400/year", competitor="Google Analytics + manual spreadsheets", custom_objection="My team won't adopt a new tool"`,
+tip:`Never argue with an objection. Agree, then reframe. "You're right, it IS an investment. The question is whether the ROI justifies it..."`},
+
+{n:10,cat:"sales",title:"Win-Back Campaign",desc:"Re-engage churned customers with targeted messaging",
+prompt:`You are a customer retention specialist. Create a win-back campaign for {{business_type}} targeting customers who {{churn_reason}} {{time_ago}} ago. Design a 3-email sequence: Email 1 - "We miss you" with {{incentive}} and emotional appeal, Email 2 - Value reminder highlighting {{key_benefit}} with a customer success story, Email 3 - "Final offer" with urgency and a clear deadline. Include subject lines optimized for re-engagement (avoid spam triggers). Consider the customer's likely emotional state and address it directly.`,
+example:`business_type="online learning platform", churn_reason="cancelled their subscription", time_ago="3 months", incentive="50% off for 3 months", key_benefit="500+ new courses added since they left"`,
+tip:`Timing matters. 30 days post-churn is too soon. 90 days is the sweet spot - enough time to miss you but not enough to forget you.`},
+
+// SERVICE
+{n:11,cat:"service",title:"Customer Response Templates",desc:"Professional responses for every customer scenario",
+prompt:`You are a customer service expert for {{business_type}}. Create professional response templates for these scenarios: 1) Product/service complaint 2) Refund request 3) Technical issue report 4) Feature request 5) Positive review/feedback. Each response should: acknowledge the customer's feelings first, take clear ownership, provide a specific resolution path with timeline, and maintain our brand voice ({{brand_voice}}). Keep each under 150 words. End each with a specific next step, not a vague "let us know."`,
+example:`business_type="e-commerce store selling premium kitchen tools", brand_voice="warm, knowledgeable, like a friend who happens to be a chef"`,
+tip:`The first sentence matters most. Start with empathy, not policy. "I understand how frustrating that must be" beats "Per our return policy..."`},
+
+{n:12,cat:"service",title:"FAQ Generator",desc:"Generate comprehensive FAQs that reduce support tickets",
+prompt:`You are a content strategist specializing in customer education. Based on this product/service description: "{{product_description}}", generate {{number}} frequently asked questions that potential customers are most likely to search for. Organize by category: Pre-purchase, Getting Started, Usage, Troubleshooting, Billing, and General. Provide clear, concise answers (2-4 sentences each) that reduce support tickets and build buying confidence. Use natural language people actually search with.`,
+example:`product_description="A project management app for remote teams with time tracking, Kanban boards, and automated reporting. Prices: Free (3 users), Pro $12/user/month, Enterprise custom.", number=20`,
+tip:`Check your actual support tickets for the real questions people ask. The gap between what you THINK they ask and what they ACTUALLY ask is where missed sales hide.`},
+
+{n:13,cat:"service",title:"Complaint Resolution",desc:"Turn angry customers into loyal advocates",
+prompt:`You are a customer experience manager. A customer has complained about: "{{complaint}}". Their frustration level: {{emotion_level}}/5 (1=mildly annoyed, 5=furious). Create a response that: 1) Opens with specific empathy (not generic apology), 2) Demonstrates understanding of their specific situation, 3) Offers {{number_of_options}} concrete resolution options ranked from most to least generous, 4) Includes a goodwill gesture proportional to the severity, 5) Commits to a specific follow-up timeline. Context: {{business_context}}.`,
+example:`complaint="I've been waiting 3 weeks for my order and customer service keeps giving me different answers", emotion_level=4, number_of_options=3, business_context="premium furniture store, custom-made order delayed by supplier"`,
+tip:`For level 4-5 complaints, pick up the phone. An email won't cut it. Include a script for the phone call in your response.`},
+
+{n:14,cat:"service",title:"Onboarding Welcome Series",desc:"Guide new users from signup to power user",
+prompt:`You are a customer success specialist. Create a {{number}}-email onboarding sequence for new users of {{product_name}} ({{product_type}}). Map the sequence to milestones: signup confirmation, first use nudge, key feature discovery, first success moment, power user path. Each email should: have a clear single CTA, include a specific tip or mini-tutorial, feel personal (from a real person), and progressively reduce in frequency. Include subject lines, send timing, and what triggers the next email. Key activation metric: {{activation_metric}}.`,
+example:`number=6, product_name="InsightDash", product_type="analytics dashboard for small businesses", activation_metric="user creates their first custom report"`,
+tip:`The Day 1 email should get them to ONE action, not tour all features. What's the single thing that makes users say "oh, THIS is why I signed up"?`},
+
+{n:15,cat:"service",title:"Review Response Writer",desc:"Professional responses to online reviews that boost reputation",
+prompt:`You are a reputation management specialist for {{business_name}} ({{business_type}}). Write professional responses to: 1) 5-star glowing review 2) 4-star "good but could improve X" review 3) 3-star mixed review 4) 2-star disappointed review 5) 1-star angry review. Each response should: thank the reviewer by name if available, address specific points mentioned, show a real human personality, and (for negative reviews) offer to resolve offline with a specific contact. Never be defensive. Never offer compensation publicly. Keep each 3-5 sentences.`,
+example:`business_name="The Green Table", business_type="farm-to-table restaurant"`,
+tip:`Respond to negative reviews within 4 hours. Speed shows you care. But NEVER respond when emotional - write it, wait 30 minutes, re-read, then send.`},
+
+// OPERATIONS
+{n:16,cat:"operations",title:"Meeting Summary & Actions",desc:"Turn messy notes into structured, actionable summaries",
+prompt:`You are a chief of staff. Based on these meeting notes: "{{raw_notes}}", create a structured summary including: Meeting Purpose (one line), Key Discussion Points (3-5 bullets with context and conclusion), Decisions Made (numbered, with rationale), Action Items (table: task | owner | deadline | priority), Open Questions/Parking Lot, and Next Steps. Format for easy scanning - someone who missed the meeting should understand everything in 2 minutes. Flag any action items that are time-sensitive or blocking other work.`,
+example:`raw_notes="talked about Q2 launch timeline, Sarah thinks we need 2 more weeks, Mike disagrees, decided to cut feature X to stay on schedule, need to tell the client, also discussed hiring - 3 roles posted, 12 applicants, budget approved for contractor"`,
+tip:`Send the summary within 1 hour of the meeting ending. The longer you wait, the more details you forget and the less people care about the action items.`},
+
+{n:17,cat:"operations",title:"SOP Writer",desc:"Create clear, foolproof standard operating procedures",
+prompt:`You are an operations consultant. Create a standard operating procedure for "{{process_name}}" at {{business_type}}. Include: Purpose and Scope, Prerequisites and Tools Needed, Step-by-Step Procedure (numbered, each step = one clear action), Quality Checkpoints (what to verify before moving on), Common Issues and Troubleshooting (table: issue | cause | fix), and Estimated Time per step. Write for {{audience_level}} skill level. The SOP should be detailed enough that a new hire could follow it on day one.`,
+example:`process_name="processing a customer refund", business_type="e-commerce store using Shopify", audience_level="beginner"`,
+tip:`Test the SOP by having someone unfamiliar with the process follow it step by step. Every question they ask reveals a gap in your documentation.`},
+
+{n:18,cat:"operations",title:"Task Breakdown",desc:"Transform vague projects into clear, actionable task lists",
+prompt:`You are a project manager. Break down this project: "{{project_description}}" into actionable tasks. For each task include: task name, description (2-3 sentences), estimated hours, dependencies (what must be done first), required skill/role, and priority (P0/P1/P2/P3). Organize into phases or sprints. Identify the critical path. Deadline: {{deadline}}. Available team: {{team_description}}. Flag any risks or assumptions.`,
+example:`project_description="Build and launch a customer referral program", deadline="6 weeks", team_description="1 developer, 1 designer, 1 marketer, all part-time (20hrs/week each)"`,
+tip:`Add 30% buffer to every estimate. If you think it's 4 hours, plan for 5. This isn't pessimism - it's experience.`},
+
+{n:19,cat:"operations",title:"Status Report Builder",desc:"Turn raw updates into professional status reports",
+prompt:`You are a program manager. Based on these updates: "{{raw_updates}}", create a status report: Executive Summary (3 sentences max), Overall Status (On Track / At Risk / Blocked with reason), Key Accomplishments (bullet points with impact), In Progress Items (with estimated completion), Blockers and Risks (severity, impact, mitigation), Upcoming Milestones (next 2 weeks), Resource Needs, and Key Metrics: {{metrics}}. Format for leadership - they spend 30 seconds on this, make those seconds count.`,
+example:`raw_updates="finished API integration, took longer than expected. Dashboard 60% done. Blocked on test data from client. New QA engineer starts Monday. Performance 200ms, target was 150ms.", metrics="response time, test coverage, sprint velocity"`,
+tip:`Lead with the ONE thing the reader needs to know. If everything is on track, say it. If something is blocked, say it louder.`},
+
+{n:20,cat:"operations",title:"Process Improvement",desc:"Find bottlenecks and waste in any business process",
+prompt:`You are a lean operations consultant. Analyze this process: "{{process_description}}". Using the 8 wastes framework (TIMWOODS), identify: 1) Top 3 bottlenecks with root causes, 2) Steps that can be automated (and with what tools), 3) Steps to eliminate or combine, 4) Quality risk points, 5) Improvements ranked by effort vs impact (quick wins first). Pain points: {{pain_points}}. Current tools: {{current_tools}}. Estimate time savings for each recommendation.`,
+example:`process_description="Client onboarding: receive contract > create accounts in 3 systems > send welcome email > schedule kickoff > create project in PM tool > assign team > send docs > follow up after 3 days", pain_points="takes 2 hours per client, things get missed", current_tools="Google Workspace, Asana, Zoom, DocuSign"`,
+tip:`The biggest waste is usually waiting - time between steps where nothing happens. Map total time vs actual work time. The gap is your opportunity.`},
+
+// FINANCE
+{n:21,cat:"finance",title:"Financial Report Narrator",desc:"Transform numbers into compelling financial narratives",
+prompt:`You are a CFO presenting to {{audience}}. Transform these numbers into a narrative: Revenue: {{revenue}}, Expenses: {{expenses}}, Profit Margin: {{margin}}, Growth: {{growth_rate}} YoY, Expense breakdown: {{expense_breakdown}}. Create: Executive Summary paragraph, Trend Analysis, 3 Key Wins (with numbers), 3 Areas of Concern (with recommended actions), and Forward Outlook. Industry benchmarks for {{industry}}: {{benchmarks}}. Avoid jargon - explain in terms anyone can understand.`,
+example:`revenue="$450K", expenses="$380K", margin="15.5%", growth_rate="23%", expense_breakdown="Payroll 55%, Marketing 20%, Infrastructure 15%, Other 10%", audience="board of directors", industry="B2B SaaS"`,
+tip:`Always compare to something. "$450K revenue" means nothing. "$450K revenue, up 23% YoY and 5 points above industry median" tells a story.`},
+
+{n:22,cat:"finance",title:"Pricing Strategy",desc:"Analyze and optimize your pricing for maximum revenue",
+prompt:`You are a pricing strategy consultant. Analyze pricing for {{product_service}} at {{current_price}}. Context: {{market_info}}. Competitors: {{competitor_prices}}. Costs: {{cost_structure}}. Evaluate: market positioning, price sensitivity, psychological pricing opportunities (charm pricing, anchoring, decoy), bundling options, tiering strategy. Recommend 3 strategies with projected impact on revenue, volume, and perceived value. Include implementation risks. Target customer: {{target_customer}}.`,
+example:`product_service="online data analytics course", current_price="$199 one-time", market_info="growing market, 40% YoY", competitor_prices="Coursera $49/mo, Udemy $19-99, bootcamps $5000+", target_customer="career changers 25-40"`,
+tip:`Test prices with real traffic before committing. Run an A/B test on your landing page. What people SAY they'd pay and what they ACTUALLY pay are very different.`},
+
+{n:23,cat:"finance",title:"Competitor Analysis",desc:"Comprehensive competitive intelligence you can act on",
+prompt:`You are a competitive intelligence analyst. Analyze {{competitor_name}} competing with our {{our_product}}. Cover: Product/Service Comparison (features side by side), Pricing Model, Target Market, Marketing Strategy (channels, messaging), Strengths (what they do better - be honest), Weaknesses (where we can win), Customer Sentiment (from reviews/social), and 3 Strategic Recommendations. Our differentiators: {{our_differentiators}}. Be brutally honest - sugar-coating helps no one.`,
+example:`competitor_name="Monday.com", our_product="project management tool for agencies", our_differentiators="built for creative agencies, includes client portal, white-label reports"`,
+tip:`Study their negative reviews more than their marketing. That's where unmet needs hide - and where your opportunity lives.`},
+
+{n:24,cat:"finance",title:"ROI Calculator Report",desc:"Build compelling ROI cases for any business decision",
+prompt:`You are a business analyst. Create an ROI analysis for {{solution}} at {{company_type}}. Investment: {{implementation_costs}} (one-time) + {{ongoing_costs}} (monthly). Benefits: {{expected_benefits}}. Timeline: {{timeline}}. Include: Total Cost of Ownership over {{years}} years, Break-even Analysis, Three Scenarios (pessimistic -30% / expected / optimistic +30%), Non-financial Benefits, Risk Factors, and Clear Recommendation with confidence level. Show the math transparently.`,
+example:`solution="CRM system (HubSpot)", company_type="B2B services, 50 employees", implementation_costs="$15,000 setup", ongoing_costs="$1,200/month", expected_benefits="20% sales conversion increase, 5hrs/week saved per rep (8 reps)", years=3`,
+tip:`Decision-makers care about payback period more than total ROI. Lead with "This pays for itself in X months."`},
+
+{n:25,cat:"finance",title:"Budget Proposal",desc:"Create persuasive budget proposals that get approved",
+prompt:`You are a finance director. Create a budget proposal for {{project_initiative}} for {{time_period}}. Include: Executive Summary (why this, what's the return), Strategic Alignment (supports {{business_goals}}), Line Items by Category (table: item, monthly, annual, justification), Assumptions, Risk Factors and Contingency ({{contingency_percent}}% buffer), Expected ROI/Outcomes, Approval Requirements, Payment Schedule. Total: {{amount}}. This needs to convince {{approver_role}} to say yes.`,
+example:`project_initiative="content marketing program", time_period="FY2026", business_goals="increase organic leads 50%, reduce CAC 20%", contingency_percent=15, amount="$120,000", approver_role="CEO"`,
+tip:`Include a "What happens if we DON'T do this" section. Sometimes the cost of inaction is more persuasive than the ROI of action.`},
+
+// STRATEGY
+{n:26,cat:"strategy",title:"Lean Business Plan",desc:"Create lean, actionable business plans focused on execution",
+prompt:`You are a startup advisor who has mentored 100+ companies. Create a lean business plan for {{business_idea}} targeting {{market}}. Include: Value Proposition (one sentence a 10-year-old understands), Problem and Solution (validated, not assumed), Target Customer Profile (specific person, not demographic), Revenue Model, Go-to-Market (first 90 days, specific actions), Key Metrics (5 max with targets), Initial Investment (detailed), Milestones: 30/90/180/365 days, Top 3 Risks with Mitigations, Unfair Advantage. Flag assumptions that need validation.`,
+example:`business_idea="AI-powered email writing assistant for non-native English speakers", market="professionals in non-English-speaking countries who communicate in English daily"`,
+tip:`The first version of this plan will be wrong. That's the point. Write it to identify what you need to test, not to predict the future.`},
+
+{n:27,cat:"strategy",title:"SWOT Analysis",desc:"Strategic analysis that leads to actual decisions",
+prompt:`You are a strategy consultant. Conduct a SWOT for {{business_name}} in {{industry}}. For EACH quadrant, 5 specific items (NOT generic like "strong brand" - instead "strong brand recognition among 25-34 in urban markets, NPS 72"). Context: {{business_context}}. Then Strategy Matrix: SO, WO, ST, WT strategies. End with 3 PRIORITY actions ranked by impact and urgency. Be brutal - a flattering SWOT is useless.`,
+example:`business_name="FreshBox", industry="meal kit delivery", business_context="2 years old, $2M ARR, 3000 subscribers, 2 cities, 15 employees, NPS 65, CAC $85, LTV $340"`,
+tip:`Do the SWOT with your team, not alone. Your blind spots are someone else's obvious observations. Update quarterly.`},
+
+{n:28,cat:"strategy",title:"OKR Framework",desc:"Set ambitious, measurable objectives that align teams",
+prompt:`You are an OKR coach. Create OKRs for {{team_department}} for {{time_period}}. Mission: {{mission}}. Company OKRs: {{company_okrs}}. Create 3 objectives, each with 3 key results that are: specific (exact numbers), time-bound, ambitious (70% = success). Per KR: baseline, target, measurement method, owner. Add Initiatives (2-3 projects per KR). Include Health Metrics - things we must NOT sacrifice. Flag any KR that might conflict with another.`,
+example:`team_department="Marketing", time_period="Q2 2026", mission="Make data analytics accessible to every small business", company_okrs="1) $5M ARR, 2) 90% CSAT, 3) Launch in 3 new markets"`,
+tip:`If you can't measure a Key Result by opening a dashboard, it's not a KR - it's a wish. Every KR needs an automated measurement source.`},
+
+{n:29,cat:"strategy",title:"Market Entry Strategy",desc:"Plan smart market expansion with clear go/no-go criteria",
+prompt:`You are a market expansion strategist. Design entry strategy for {{product_service}} into {{target_market}}. Analyze: Market Size (TAM/SAM/SOM), Customer Segments (ranked), Competitive Landscape (top 5), Regulatory Requirements, Pricing (local purchasing power), Distribution Channels (ranked by cost-effectiveness), Localization Needs. Recommend: entry mode (direct/partnership/acquisition with pros/cons), 12-month timeline, investment by phase, first-year targets, go/no-go criteria. Company: {{company_context}}.`,
+example:`product_service="project management SaaS", target_market="Japanese enterprise", company_context="$10M ARR, 200 employees, strong US/Europe, no APAC"`,
+tip:`Talk to 20 potential customers in the target market before committing resources. Not 5, not 10 - twenty. The pattern only becomes clear after 15+.`},
+
+{n:30,cat:"strategy",title:"Quarterly Business Review",desc:"Comprehensive quarterly review that drives next-quarter decisions",
+prompt:`You are a chief strategy officer. Create a QBR for {{business_name}} covering Q{{quarter}} {{year}}. Sections: Scorecard (KPI | Target | Actual | Status), Revenue & Financial Performance, Customer Metrics (acquisition, retention, NPS), Product Updates (shipped, slipped, why), Team & Operations, Market Changes, Lessons Learned (1 win to repeat, 1 failure post-mortem), Next Quarter Priorities (top 5 with owner and success criteria), Resource Requests. End with a "Stop Doing" list. Data: {{quarterly_data}}.`,
+example:`business_name="DataSync", quarter=1, year=2026, quarterly_data="Revenue $1.2M (target $1.1M), 45 new customers (target 40), churn 3.2% (target <3%), shipped 2/3 features, hired 4, NPS 45->52"`,
+tip:`End every QBR with a "Stop Doing" list. We're great at adding priorities but terrible at removing them.`}
+];
+
+const BADGE_CLASS = {marketing:"badge-marketing",sales:"badge-sales",service:"badge-service",operations:"badge-operations",finance:"badge-finance",strategy:"badge-strategy"};
+const CAT_LABEL = {marketing:"Content & Marketing",sales:"Sales & Outreach",service:"Customer Service",operations:"Operations",finance:"Finance & Analysis",strategy:"Strategy & Planning"};
+
+function highlightVars(text) {
+    return text.replace(/\{\{([^}]+)\}\}/g, '<span class="v">{{$1}}</span>');
+}
+
+function renderTemplates(filter, search) {
+    let filtered = TEMPLATES;
+    if (filter && filter !== 'all') filtered = filtered.filter(t => t.cat === filter);
+    if (search) {
+        const q = search.toLowerCase();
+        filtered = filtered.filter(t => t.title.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.prompt.toLowerCase().includes(q) || t.cat.toLowerCase().includes(q));
+    }
+    document.getElementById('countDisplay').textContent = `Showing ${filtered.length} of 30`;
+    const container = document.getElementById('templateList');
+    if (!filtered.length) {
+        container.innerHTML = '<div class="no-results"><h3>No templates found</h3><p>Try a different search term or category filter.</p></div>';
+        return;
+    }
+    container.innerHTML = filtered.map(t => `
+        <div class="template-card" data-cat="${t.cat}">
+            <div class="card-header">
+                <div class="card-meta">
+                    <span class="card-badge ${BADGE_CLASS[t.cat]}">${CAT_LABEL[t.cat]}</span>
+                    <div class="card-title">#${t.n} ${t.title}</div>
+                    <div class="card-desc">${t.desc}</div>
+                </div>
+                <button class="copy-btn" onclick="copyPrompt(this, ${t.n})">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <span>Copy Prompt</span>
+                </button>
+            </div>
+            <div class="prompt-box">${highlightVars(t.prompt)}</div>
+            <div class="card-extras">
+                <div class="example-box"><strong>Example Usage</strong><p>${t.example}</p></div>
+                <div class="tip-box"><strong>Pro Tip</strong><p>${t.tip}</p></div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function copyPrompt(btn, n) {
+    const t = TEMPLATES.find(x => x.n === n);
+    navigator.clipboard.writeText(t.prompt).then(() => {
+        btn.classList.add('copied');
+        btn.querySelector('span').textContent = 'Copied!';
+        setTimeout(() => { btn.classList.remove('copied'); btn.querySelector('span').textContent = 'Copy Prompt'; }, 2000);
+    });
+}
+
+// Filter buttons
+let activeFilter = 'all';
+document.getElementById('filterBtns').addEventListener('click', e => {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.cat;
+    renderTemplates(activeFilter, document.getElementById('searchInput').value);
+});
+
+// Search
+let searchTimeout;
+document.getElementById('searchInput').addEventListener('input', e => {
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(() => renderTemplates(activeFilter, e.target.value), 200);
+});
+
+// Back to top
+window.addEventListener('scroll', () => {
+    document.getElementById('backTop').classList.toggle('visible', window.scrollY > 400);
+}, {passive:true});
+
+// Initial render
+renderTemplates('all', '');
+</script>
+</body>
+</html>
